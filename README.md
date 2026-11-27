@@ -1,10 +1,14 @@
-# Julieta Gadea — Portfolio & CV
+# Julieta Gadea — CV y Portfolio
 
-Sitio único con tabs (Portfolio / Currículum) y selector de idioma (ES / EN).
-Une los repos `portfolio`, `portfolioen`, `curriculum` y `resume`.
+Sitio publicado en https://julietagadea.github.io/
 
-Links directos:
-- `#portfolio` — Portfolio (ES)
-- `#portfolio-en` — Portfolio (EN)
-- `#cv` — Currículum (ES)
-- `#cv-en` — Resume (EN)
+- `#cv` / `#cv-en` — Currículum (ES / EN)
+- `#portfolio` / `#portfolio-en` — Portfolio
+- `#portfolio/porto`, `#portfolio/ongo`, `#portfolio/an` — Portfolio filtrado por marca
+
+## Cómo editar
+Los textos están en `herramientas/contenido.py`. Después de editarlos:
+
+    python herramientas/construir_sitio.py .
+
+`herramientas/optimizar_media.py` convierte imágenes PNG nuevas a WebP y comprime los reels.
