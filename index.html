@@ -4,19 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Julieta Gadea — Diseñadora Gráfica</title>
-<meta name="description" content="Portfolio y CV de Julieta Gadea, diseñadora gráfica.">
+<meta name="description" content="CV y portfolio de Julieta Gadea, diseñadora gráfica.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  /* ============ SHELL (barra de tabs global) ============ */
+  /* ============ SHELL (barra global) ============ */
   :root {
     --tb-pink: #F72585;
+    --tb-pink-deep: #C20062;
     --tb-violet: #7209B7;
     --tb-cream: #FFFAF8;
     --tb-dark: #1A0A2E;
     --tb-gray: #6E6B7B;
-    --tb-h: 64px;
+    --row-h: 64px;
+    --sub-h: 44px;
+    --hdr-h: calc(var(--row-h) + var(--sub-h));
   }
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -27,22 +30,24 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
   }
-  .panel[hidden] { display: none !important; }
-  .panel [data-id] { scroll-margin-top: calc(var(--tb-h) + 8px); }
+  .panel[hidden], .pf-cat[hidden] { display: none !important; }
+  .panel [data-id], .pf-cat { scroll-margin-top: calc(var(--hdr-h) + 8px); }
 
   .topbar {
     position: fixed; top: 0; left: 0; right: 0;
     z-index: 150;
-    height: var(--tb-h);
+    background: rgba(255,250,248,0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(247,37,133,.15);
+  }
+  .tb-row {
+    height: var(--row-h);
     padding: 0 48px;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
     gap: 16px;
-    background: rgba(255,250,248,0.88);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(247,37,133,.15);
   }
   .tb-logo {
     font-family: 'Playfair Display', serif;
@@ -74,8 +79,8 @@
   .tb-tab:hover { background: rgba(247,37,133,.12); }
   .tb-tab[aria-current="page"] { background: var(--tb-pink); color: #fff; box-shadow: 0 4px 14px -4px rgba(247,37,133,.6); }
 
+  .tb-right { justify-self: end; display: flex; align-items: center; gap: 12px; }
   .tb-lang {
-    justify-self: end;
     display: inline-flex;
     border: 1px solid rgba(114,9,183,.22);
     border-radius: 100px;
@@ -90,13 +95,53 @@
   }
   .tb-lang a:hover { color: var(--tb-violet); }
   .tb-lang a[aria-current="true"] { background: var(--tb-violet); color: #fff; }
+  .tb-cta {
+    background: var(--tb-pink); color: #fff;
+    font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+    letter-spacing: .08em; text-transform: uppercase;
+    text-decoration: none;
+    padding: 9px 18px; border-radius: 2px;
+    transition: background .2s;
+    white-space: nowrap;
+  }
+  .tb-cta:hover { background: var(--tb-pink-deep); }
+
+  /* Sub-menú: secciones del CV / categorías del portfolio */
+  .subnav {
+    height: var(--sub-h);
+    border-top: 1px solid rgba(114,9,183,.08);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    padding: 0 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .subnav::-webkit-scrollbar { display: none; }
+  .subnav button {
+    flex: 0 0 auto;
+    background: none; border: none; cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--tb-gray);
+    padding: 7px 14px;
+    border-radius: 100px;
+    transition: color .2s, background .2s;
+  }
+  .subnav button:hover { color: var(--tb-pink); }
+  .subnav button[aria-current="true"] { color: var(--tb-violet); background: rgba(114,9,183,.09); font-weight: 700; }
+  .subnav button small { font-size: 10px; opacity: .55; margin-left: 4px; letter-spacing: 0; }
 
   @media (max-width: 768px) {
-    .topbar { padding: 0 16px; gap: 8px; }
+    :root { --row-h: 58px; }
+    .tb-row { padding: 0 16px; gap: 8px; }
     .tb-logo .full { display: none; }
     .tb-logo .short { display: inline; }
     .tb-tab { padding: 8px 14px; font-size: 11px; letter-spacing: .08em; }
     .tb-lang a { padding: 5px 9px; }
+    .tb-cta { display: none; }
+    .subnav { justify-content: flex-start; }
   }
 
   /* ============ PORTFOLIO ============ */
@@ -1018,7 +1063,54 @@
 .cv .nav-cta {padding: .5rem 1rem; font-size: .75rem;}
 }
 
-  /* Arreglo mobile: el hero del CV se salía del ancho de pantalla */
+  /* ============ AJUSTES DE LA VERSIÓN UNIFICADA ============ */
+  /* Portfolio: sin portada repetida (ya está en el CV), arranca debajo de la barra */
+  .panel.pf { padding-top: var(--hdr-h); }
+  .panel.pf > .cover { display: none; }
+  .panel.pf .card-name { display: none; }
+  .pf-extra { display: none !important; }
+  .pf-more-wrap { display: flex; justify-content: center; margin-top: 28px; }
+  .pf-more {
+    background: transparent;
+    border: 1.5px solid var(--tb-pink);
+    color: var(--tb-pink);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    padding: 12px 26px; border-radius: 100px;
+    cursor: pointer;
+    transition: background .2s, color .2s;
+  }
+  .pf-more:hover { background: var(--tb-pink); color: #fff; }
+  .pf-cat-next { display: flex; justify-content: center; padding: 0 20px 96px; }
+  .section-dark + .pf-cat-next { background: var(--tb-dark); padding-top: 0; }
+  .pf-cat-next button {
+    background: var(--tb-violet); color: #fff; border: none; cursor: pointer;
+    font-family: 'Space Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    padding: 14px 28px; border-radius: 2px;
+    box-shadow: 4px 4px 0 var(--tb-pink);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .pf-cat-next button:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--tb-pink); }
+
+  /* Visor: flechas anterior / siguiente */
+  .lb-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 52px; height: 52px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.25);
+    background: rgba(26,10,46,.6); color: #fff;
+    font-size: 22px; cursor: pointer; z-index: 3;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+  }
+  .lb-nav:hover { background: var(--tb-pink); }
+  .lb-prev { left: 24px; }
+  .lb-next { right: 24px; }
+  @media (max-width: 768px) {
+    .lb-nav { width: 42px; height: 42px; top: auto; bottom: 24px; transform: none; }
+    .lb-prev { left: 16px; } .lb-next { right: 16px; }
+  }
+
+  /* CV: el hero se salía del ancho en celular */
   @media (max-width: 900px) {
     .cv [data-id="hero"] { grid-template-columns: minmax(0, 1fr); }
     .cv .hero-actions { flex-wrap: wrap; }
@@ -1028,15 +1120,21 @@
 <body>
 
 <header class="topbar">
-  <a class="tb-logo" href="#portfolio" data-keep-lang><span class="full">Julieta <span>Gadea</span></span><span class="short">J<span>G</span></span></a>
-  <nav class="tb-tabs" aria-label="Secciones">
-    <a class="tb-tab" href="#portfolio" data-tab="portfolio">Portfolio</a>
-    <a class="tb-tab" href="#cv" data-tab="cv" data-es="Currículum" data-en="Resume">Currículum</a>
-  </nav>
-  <div class="tb-lang" aria-label="Idioma">
-    <a href="#" data-lang="es">ES</a>
-    <a href="#" data-lang="en">EN</a>
+  <div class="tb-row">
+    <a class="tb-logo" href="#cv"><span class="full">Julieta <span>Gadea</span></span><span class="short">J<span>G</span></span></a>
+    <nav class="tb-tabs" aria-label="Secciones">
+      <a class="tb-tab" href="#cv" data-tab="cv" data-es="Currículum" data-en="Resume">Currículum</a>
+      <a class="tb-tab" href="#portfolio" data-tab="portfolio">Portfolio</a>
+    </nav>
+    <div class="tb-right">
+      <div class="tb-lang" aria-label="Idioma">
+        <a href="#" data-lang="es">ES</a>
+        <a href="#" data-lang="en">EN</a>
+      </div>
+      <a class="tb-cta" href="https://mail.google.com/mail/?view=cm&fs=1&to=gadea.julieta7@gmail.com" target="_blank" rel="noopener" data-es="Hablemos" data-en="Let's talk">Hablemos</a>
+    </div>
   </div>
+  <nav class="subnav" aria-label="Sub-secciones"></nav>
 </header>
 
 <main class="panel pf" id="pf-es" data-tab="portfolio" data-lang="es" lang="es" hidden>
@@ -1298,28 +1396,28 @@
       <div class="cat-divider-line"></div>
     </div>
     <div class="grid grid-reels reveal">
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_1.mp4" data-name="porto_ig_reels_1"><video src="porto_ig_reels_1.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_1</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_2.mp4" data-name="porto_ig_reels_2"><video src="porto_ig_reels_2.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_2</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_3.mp4" data-name="porto_ig_reels_3"><video src="porto_ig_reels_3.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_3</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_4.mp4" data-name="porto_ig_reels_4"><video src="porto_ig_reels_4.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_4</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_5.mp4" data-name="porto_ig_reels_5"><video src="porto_ig_reels_5.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_5</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_6.mp4" data-name="porto_ig_reels_6"><video src="porto_ig_reels_6.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_6</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_7.mp4" data-name="porto_ig_reels_7"><video src="porto_ig_reels_7.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_7</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_8.mp4" data-name="porto_ig_reels_8"><video src="porto_ig_reels_8.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_8</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_9.mp4" data-name="porto_ig_reels_9"><video src="porto_ig_reels_9.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_9</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_10.mp4" data-name="porto_ig_reels_10"><video src="porto_ig_reels_10.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_10</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_11.mp4" data-name="porto_ig_reels_11"><video src="porto_ig_reels_11.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_11</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_12.mp4" data-name="porto_ig_reels_12"><video src="porto_ig_reels_12.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_12</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_13.mp4" data-name="porto_ig_reels_13"><video src="porto_ig_reels_13.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_13</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_14.mp4" data-name="porto_ig_reels_14"><video src="porto_ig_reels_14.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_14</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_15.mp4" data-name="porto_ig_reels_15"><video src="porto_ig_reels_15.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_15</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_16.mp4" data-name="porto_ig_reels_16"><video src="porto_ig_reels_16.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_16</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_17.mp4" data-name="porto_ig_reels_17"><video src="porto_ig_reels_17.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_17</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_18.mp4" data-name="porto_ig_reels_18"><video src="porto_ig_reels_18.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_18</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_19.mp4" data-name="porto_ig_reels_19"><video src="porto_ig_reels_19.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_19</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_20.mp4" data-name="porto_ig_reels_20"><video src="porto_ig_reels_20.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_20</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_21.mp4" data-name="porto_ig_reels_21"><video src="porto_ig_reels_21.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_21</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_22.mp4" data-name="porto_ig_reels_22"><video src="porto_ig_reels_22.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_22</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_1.mp4" data-name="porto_ig_reels_1"><video data-src="porto_ig_reels_1.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_1</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_2.mp4" data-name="porto_ig_reels_2"><video data-src="porto_ig_reels_2.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_2</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_3.mp4" data-name="porto_ig_reels_3"><video data-src="porto_ig_reels_3.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_3</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_4.mp4" data-name="porto_ig_reels_4"><video data-src="porto_ig_reels_4.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_4</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_5.mp4" data-name="porto_ig_reels_5"><video data-src="porto_ig_reels_5.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_5</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_6.mp4" data-name="porto_ig_reels_6"><video data-src="porto_ig_reels_6.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_6</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_7.mp4" data-name="porto_ig_reels_7"><video data-src="porto_ig_reels_7.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_7</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_8.mp4" data-name="porto_ig_reels_8"><video data-src="porto_ig_reels_8.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_8</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_9.mp4" data-name="porto_ig_reels_9"><video data-src="porto_ig_reels_9.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_9</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_10.mp4" data-name="porto_ig_reels_10"><video data-src="porto_ig_reels_10.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_10</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_11.mp4" data-name="porto_ig_reels_11"><video data-src="porto_ig_reels_11.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_11</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_12.mp4" data-name="porto_ig_reels_12"><video data-src="porto_ig_reels_12.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_12</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_13.mp4" data-name="porto_ig_reels_13"><video data-src="porto_ig_reels_13.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_13</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_14.mp4" data-name="porto_ig_reels_14"><video data-src="porto_ig_reels_14.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_14</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_15.mp4" data-name="porto_ig_reels_15"><video data-src="porto_ig_reels_15.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_15</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_16.mp4" data-name="porto_ig_reels_16"><video data-src="porto_ig_reels_16.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_16</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_17.mp4" data-name="porto_ig_reels_17"><video data-src="porto_ig_reels_17.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_17</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_18.mp4" data-name="porto_ig_reels_18"><video data-src="porto_ig_reels_18.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_18</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_19.mp4" data-name="porto_ig_reels_19"><video data-src="porto_ig_reels_19.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_19</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_20.mp4" data-name="porto_ig_reels_20"><video data-src="porto_ig_reels_20.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_20</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_21.mp4" data-name="porto_ig_reels_21"><video data-src="porto_ig_reels_21.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_21</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_22.mp4" data-name="porto_ig_reels_22"><video data-src="porto_ig_reels_22.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_22</div></div>
     </div>
   </div>
 </div>
@@ -1731,28 +1829,28 @@
       <div class="cat-divider-line"></div>
     </div>
     <div class="grid grid-reels reveal">
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_1.mp4" data-name="porto_ig_reels_1"><video src="porto_ig_reels_1.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_1</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_2.mp4" data-name="porto_ig_reels_2"><video src="porto_ig_reels_2.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_2</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_3.mp4" data-name="porto_ig_reels_3"><video src="porto_ig_reels_3.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_3</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_4.mp4" data-name="porto_ig_reels_4"><video src="porto_ig_reels_4.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_4</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_5.mp4" data-name="porto_ig_reels_5"><video src="porto_ig_reels_5.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_5</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_6.mp4" data-name="porto_ig_reels_6"><video src="porto_ig_reels_6.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_6</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_7.mp4" data-name="porto_ig_reels_7"><video src="porto_ig_reels_7.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_7</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_8.mp4" data-name="porto_ig_reels_8"><video src="porto_ig_reels_8.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_8</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_9.mp4" data-name="porto_ig_reels_9"><video src="porto_ig_reels_9.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_9</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_10.mp4" data-name="porto_ig_reels_10"><video src="porto_ig_reels_10.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_10</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_11.mp4" data-name="porto_ig_reels_11"><video src="porto_ig_reels_11.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_11</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_12.mp4" data-name="porto_ig_reels_12"><video src="porto_ig_reels_12.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_12</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_13.mp4" data-name="porto_ig_reels_13"><video src="porto_ig_reels_13.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_13</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_14.mp4" data-name="porto_ig_reels_14"><video src="porto_ig_reels_14.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_14</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_15.mp4" data-name="porto_ig_reels_15"><video src="porto_ig_reels_15.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_15</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_16.mp4" data-name="porto_ig_reels_16"><video src="porto_ig_reels_16.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_16</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_17.mp4" data-name="porto_ig_reels_17"><video src="porto_ig_reels_17.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_17</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_18.mp4" data-name="porto_ig_reels_18"><video src="porto_ig_reels_18.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_18</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_19.mp4" data-name="porto_ig_reels_19"><video src="porto_ig_reels_19.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_19</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_20.mp4" data-name="porto_ig_reels_20"><video src="porto_ig_reels_20.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_20</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_21.mp4" data-name="porto_ig_reels_21"><video src="porto_ig_reels_21.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_21</div></div>
-      <div class="card reel-card ratio-story" data-video="porto_ig_reels_22.mp4" data-name="porto_ig_reels_22"><video src="porto_ig_reels_22.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_22</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_1.mp4" data-name="porto_ig_reels_1"><video data-src="porto_ig_reels_1.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_1</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_2.mp4" data-name="porto_ig_reels_2"><video data-src="porto_ig_reels_2.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_2</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_3.mp4" data-name="porto_ig_reels_3"><video data-src="porto_ig_reels_3.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_3</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_4.mp4" data-name="porto_ig_reels_4"><video data-src="porto_ig_reels_4.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_4</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_5.mp4" data-name="porto_ig_reels_5"><video data-src="porto_ig_reels_5.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_5</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_6.mp4" data-name="porto_ig_reels_6"><video data-src="porto_ig_reels_6.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_6</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_7.mp4" data-name="porto_ig_reels_7"><video data-src="porto_ig_reels_7.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_7</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_8.mp4" data-name="porto_ig_reels_8"><video data-src="porto_ig_reels_8.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_8</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_9.mp4" data-name="porto_ig_reels_9"><video data-src="porto_ig_reels_9.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_9</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_10.mp4" data-name="porto_ig_reels_10"><video data-src="porto_ig_reels_10.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_10</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_11.mp4" data-name="porto_ig_reels_11"><video data-src="porto_ig_reels_11.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_11</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_12.mp4" data-name="porto_ig_reels_12"><video data-src="porto_ig_reels_12.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_12</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_13.mp4" data-name="porto_ig_reels_13"><video data-src="porto_ig_reels_13.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_13</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_14.mp4" data-name="porto_ig_reels_14"><video data-src="porto_ig_reels_14.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_14</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_15.mp4" data-name="porto_ig_reels_15"><video data-src="porto_ig_reels_15.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_15</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_16.mp4" data-name="porto_ig_reels_16"><video data-src="porto_ig_reels_16.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_16</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_17.mp4" data-name="porto_ig_reels_17"><video data-src="porto_ig_reels_17.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_17</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_18.mp4" data-name="porto_ig_reels_18"><video data-src="porto_ig_reels_18.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_18</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_19.mp4" data-name="porto_ig_reels_19"><video data-src="porto_ig_reels_19.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_19</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_20.mp4" data-name="porto_ig_reels_20"><video data-src="porto_ig_reels_20.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_20</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_21.mp4" data-name="porto_ig_reels_21"><video data-src="porto_ig_reels_21.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_21</div></div>
+      <div class="card reel-card ratio-story" data-video="porto_ig_reels_22.mp4" data-name="porto_ig_reels_22"><video data-src="porto_ig_reels_22.mp4" muted loop playsinline preload="metadata"></video><div class="card-name">porto_ig_reels_22</div></div>
     </div>
   </div>
 </div>
@@ -2658,89 +2756,239 @@
 <script>
 (function () {
   var panels = Array.prototype.slice.call(document.querySelectorAll('.panel'));
+  var subnav = document.querySelector('.subnav');
   var TITLES = {
     'portfolio-es': 'Portfolio — Julieta Gadea · Diseñadora Gráfica',
     'portfolio-en': 'Portfolio — Julieta Gadea · Graphic Designer',
     'cv-es': 'Julieta Gadea — Diseñadora Gráfica',
     'cv-en': 'Julieta Gadea — Graphic Designer'
   };
+  var CV_SECTIONS = ['sobre', 'experiencia', 'proyectos', 'habilidades', 'aportes', 'contacto'];
+  var TXT = {
+    es: {
+      cv: ['Sobre mí', 'Experiencia', 'Proyectos', 'Herramientas', 'Mis aportes', 'Contacto'],
+      cats: ['Web & E-commerce', 'Redes sociales', 'Packaging', 'Indumentaria', 'Merch & POP'],
+      more: function (n) { return 'Ver los ' + n; },
+      next: 'Siguiente: '
+    },
+    en: {
+      cv: ['About', 'Experience', 'Projects', 'Tools', 'What I bring', 'Contact'],
+      cats: ['Web & E-commerce', 'Social media', 'Packaging', 'Apparel', 'Merch & POP'],
+      more: function (n) { return 'See all ' + n; },
+      next: 'Next: '
+    }
+  };
+  var SHOW_FIRST = 8; // piezas visibles por grilla antes de "Ver todos"
 
-  function storedLang() {
-    try { return localStorage.getItem('jg-lang'); } catch (e) { return null; }
-  }
-  function saveLang(l) {
-    try { localStorage.setItem('jg-lang', l); } catch (e) {}
-  }
-  function parseHash() {
-    var h = location.hash.replace('#', '');
-    var m = h.match(/^(portfolio|cv)(?:-(es|en))?$/);
-    if (!m) return null;
-    return { tab: m[1], lang: m[2] || null };
-  }
-  var state = { tab: 'portfolio', lang: storedLang() || 'es' };
+  function storedLang() { try { return localStorage.getItem('jg-lang'); } catch (e) { return null; } }
+  function saveLang(l) { try { localStorage.setItem('jg-lang', l); } catch (e) {} }
 
+  var state = { tab: 'cv', lang: storedLang() || 'es', cat: 0 };
   function hashFor(tab, lang) { return '#' + tab + (lang === 'en' ? '-en' : ''); }
+  function parseHash() {
+    var m = location.hash.replace('#', '').match(/^(portfolio|cv)(?:-(es|en))?$/);
+    return m ? { tab: m[1], lang: m[2] || 'es' } : null;
+  }
+  function activePanel() { return document.getElementById((state.tab === 'cv' ? 'cv-' : 'pf-') + state.lang); }
 
+  /* ---------- Portfolio: dividir en categorías ---------- */
+  panels.filter(function (p) { return p.classList.contains('pf'); }).forEach(function (panel) {
+    var lang = panel.dataset.lang;
+    var cover = panel.querySelector(':scope > .cover');
+    if (cover) cover.remove();
+    panel.querySelectorAll(':scope > .divider').forEach(function (d) { d.remove(); });
+
+    var groups = [];
+    Array.prototype.slice.call(panel.children).forEach(function (el) {
+      if (el.matches('section')) groups.push([el]);
+      else if (el.matches('.section-dark') && groups.length) groups[groups.length - 1].push(el);
+    });
+    groups.forEach(function (els, i) {
+      var wrap = document.createElement('div');
+      wrap.className = 'pf-cat';
+      wrap.dataset.cat = i;
+      els[0].parentNode.insertBefore(wrap, els[0]);
+      els.forEach(function (el) { wrap.appendChild(el); });
+      wrap.dataset.count = wrap.querySelectorAll('a.card, .reel-card').length;
+
+      // botón "Siguiente categoría" al final de cada una
+      if (i < 4) {
+        var next = document.createElement('div');
+        next.className = 'pf-cat-next';
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = TXT[lang].next + TXT[lang].cats[i + 1] + ' →';
+        b.addEventListener('click', function () { setCat(i + 1, true); });
+        next.appendChild(b);
+        wrap.appendChild(next);
+      }
+    });
+
+    // Grillas largas: mostrar las primeras y un botón "Ver todos"
+    panel.querySelectorAll('.grid').forEach(function (grid) {
+      var items = Array.prototype.slice.call(grid.children);
+      if (items.length <= SHOW_FIRST + 2) return;
+      items.slice(SHOW_FIRST).forEach(function (it) { it.classList.add('pf-extra'); });
+      var w = document.createElement('div');
+      w.className = 'pf-more-wrap';
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pf-more';
+      btn.textContent = TXT[lang].more(items.length);
+      btn.addEventListener('click', function () {
+        items.forEach(function (it) { it.classList.remove('pf-extra'); });
+        loadVideos(grid);
+        w.remove();
+      });
+      w.appendChild(btn);
+      grid.parentNode.insertBefore(w, grid.nextSibling);
+    });
+
+    setupLightbox(panel);
+  });
+
+  function loadVideos(scope) {
+    scope.querySelectorAll('.reel-card:not(.pf-extra) video[data-src]').forEach(function (v) {
+      v.src = v.dataset.src;
+      v.removeAttribute('data-src');
+    });
+  }
+
+  function setCat(i, scroll) {
+    state.cat = i;
+    panels.forEach(function (p) {
+      if (!p.classList.contains('pf')) return;
+      p.querySelectorAll('.pf-cat').forEach(function (c) {
+        var on = +c.dataset.cat === i;
+        if (on) c.removeAttribute('hidden'); else c.setAttribute('hidden', '');
+        if (!on) c.querySelectorAll('video').forEach(function (v) { v.pause(); });
+      });
+    });
+    var panel = activePanel();
+    if (state.tab === 'portfolio' && panel) {
+      var cat = panel.querySelector('.pf-cat[data-cat="' + i + '"]');
+      if (cat) {
+        loadVideos(cat);
+        if (scroll) cat.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+    renderSubnav();
+  }
+
+  /* ---------- Sub-menú ---------- */
+  function renderSubnav() {
+    var t = TXT[state.lang];
+    subnav.innerHTML = '';
+    if (state.tab === 'cv') {
+      CV_SECTIONS.forEach(function (id, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.section = id;
+        b.textContent = t.cv[i];
+        b.addEventListener('click', function () {
+          var el = document.getElementById('cv-' + state.lang + '-' + id);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        subnav.appendChild(b);
+      });
+      spy();
+    } else {
+      var panel = activePanel();
+      t.cats.forEach(function (label, i) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        var cat = panel && panel.querySelector('.pf-cat[data-cat="' + i + '"]');
+        b.innerHTML = label + (cat ? ' <small>' + cat.dataset.count + '</small>' : '');
+        if (i === state.cat) b.setAttribute('aria-current', 'true');
+        b.addEventListener('click', function () { setCat(i, true); });
+        subnav.appendChild(b);
+      });
+      var cur = subnav.querySelector('[aria-current]');
+      if (cur) subnav.scrollLeft = cur.offsetLeft - 16;
+    }
+  }
+
+  // Resalta la sección del CV en la que estás
+  var spyTick = false;
+  function spy() {
+    if (state.tab !== 'cv') return;
+    var hdr = document.querySelector('.topbar').offsetHeight;
+    var current = null;
+    CV_SECTIONS.forEach(function (id) {
+      var el = document.getElementById('cv-' + state.lang + '-' + id);
+      if (el && el.getBoundingClientRect().top <= hdr + 80) current = id;
+    });
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) current = 'contacto';
+    subnav.querySelectorAll('button').forEach(function (b) {
+      if (b.dataset.section === current) {
+        if (!b.hasAttribute('aria-current')) {
+          b.setAttribute('aria-current', 'true');
+          subnav.scrollTo({ left: b.offsetLeft - 16, behavior: 'smooth' });
+        }
+      } else b.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', function () {
+    if (spyTick) return;
+    spyTick = true;
+    requestAnimationFrame(function () { spyTick = false; spy(); });
+  }, { passive: true });
+
+  /* ---------- Tabs e idioma ---------- */
   function render(scrollTop) {
     panels.forEach(function (p) {
       var on = p.dataset.tab === state.tab && p.dataset.lang === state.lang;
       if (on) p.removeAttribute('hidden'); else p.setAttribute('hidden', '');
       if (!on) p.querySelectorAll('video').forEach(function (v) { v.pause(); });
     });
+    document.querySelectorAll('[data-es]').forEach(function (el) {
+      el.textContent = el.dataset[state.lang] || el.dataset.es;
+    });
     document.querySelectorAll('.tb-tab').forEach(function (a) {
       if (a.dataset.tab === state.tab) a.setAttribute('aria-current', 'page');
       else a.removeAttribute('aria-current');
-      if (a.dataset[state.lang]) a.textContent = a.dataset[state.lang];
       a.setAttribute('href', hashFor(a.dataset.tab, state.lang));
     });
     document.querySelectorAll('.tb-lang a').forEach(function (a) {
       a.setAttribute('aria-current', a.dataset.lang === state.lang ? 'true' : 'false');
       a.setAttribute('href', hashFor(state.tab, a.dataset.lang));
     });
-    document.querySelector('.tb-logo').setAttribute('href', hashFor('portfolio', state.lang));
+    document.querySelector('.tb-logo').setAttribute('href', hashFor('cv', state.lang));
     document.documentElement.lang = state.lang;
     document.title = TITLES[state.tab + '-' + state.lang];
     if (scrollTop) window.scrollTo({ top: 0, behavior: 'instant' });
+    setCat(state.cat, false);
   }
 
   function fromHash(scrollTop) {
     var h = parseHash();
-    if (h) {
-      state.tab = h.tab;
-      state.lang = h.lang || 'es';
-    }
+    if (h) { state.tab = h.tab; state.lang = h.lang; }
     saveLang(state.lang);
     render(scrollTop);
   }
-
   window.addEventListener('hashchange', function () { fromHash(true); });
 
-  // Links internos: #pf-es-contacto, etc. -> scroll sin tocar el hash del router
   document.addEventListener('click', function (e) {
     var a = e.target.closest('a[href^="#"]');
     if (!a) return;
     var href = a.getAttribute('href');
-    if (a.closest('.topbar')) {
-      // tabs, idioma y logo: se calculan con el estado actual
+    if (a.closest('.tb-row')) {
       e.preventDefault();
-      var tab = a.dataset.tab || (a.classList.contains('tb-logo') ? 'portfolio' : state.tab);
+      var tab = a.dataset.tab || (a.classList.contains('tb-logo') ? 'cv' : state.tab);
       var lang = a.dataset.lang || state.lang;
       var next = hashFor(tab, lang);
-      if (location.hash === next || (!location.hash && next === '#portfolio')) { state.tab = tab; state.lang = lang; saveLang(lang); render(true); }
-      else location.hash = next;
       state.tab = tab; state.lang = lang;
+      if (location.hash === next) { saveLang(lang); render(true); }
+      else location.hash = next;
       return;
     }
-    if (href === '#') return; // cards del lightbox, manejadas aparte
-    if (/^#(portfolio|cv)(-(es|en))?$/.test(href)) return; // navegación de tabs
+    if (href === '#') return; // cards del visor, manejadas aparte
+    if (/^#(portfolio|cv)(-(es|en))?$/.test(href)) return; // cambio de tab
     var target = document.getElementById(href.slice(1));
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   });
 
-  // Scroll reveal
+  /* ---------- Scroll reveal ---------- */
   var obs = new IntersectionObserver(function (entries) {
     entries.forEach(function (entry, i) {
       if (entry.isIntersecting) {
@@ -2751,45 +2999,81 @@
   }, { threshold: 0.08 });
   document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
 
-  // Lightbox + reels (uno por cada panel de portfolio)
-  document.querySelectorAll('.panel.pf').forEach(function (panel) {
+  /* ---------- Visor con anterior / siguiente ---------- */
+  function setupLightbox(panel) {
     var lb = panel.querySelector('.lightbox');
-    var content = panel.querySelector('[data-id="lightboxContent"]');
-    var caption = panel.querySelector('[data-id="lightboxCaption"]');
-    var closeBtn = panel.querySelector('[data-id="lightboxClose"]');
     if (!lb) return;
+    var content = lb.querySelector('[data-id="lightboxContent"]');
+    var caption = lb.querySelector('[data-id="lightboxCaption"]');
+    var closeBtn = lb.querySelector('[data-id="lightboxClose"]');
+    var list = [], idx = 0, label = '';
 
-    function open(html, name) {
-      content.innerHTML = html;
-      caption.textContent = name;
+    function navBtn(cls, txt, dir) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'lb-nav ' + cls; b.innerHTML = txt;
+      b.setAttribute('aria-label', dir > 0 ? 'Siguiente' : 'Anterior');
+      b.addEventListener('click', function (e) { e.stopPropagation(); show(idx + dir); });
+      lb.appendChild(b);
+    }
+    navBtn('lb-prev', '&#8592;', -1);
+    navBtn('lb-next', '&#8594;', 1);
+
+    function show(i) {
+      idx = (i + list.length) % list.length;
+      var c = list[idx];
+      if (c.classList.contains('reel-card')) {
+        content.innerHTML = '<video src="' + c.dataset.video + '" controls autoplay loop playsinline></video>';
+      } else {
+        content.innerHTML = '<img src="' + c.dataset.src + '" alt="">';
+      }
+      caption.textContent = label + ' · ' + (idx + 1) + ' / ' + list.length;
+    }
+    function openFrom(card) {
+      var cat = card.closest('.pf-cat');
+      list = Array.prototype.slice.call(cat.querySelectorAll('a.card, .reel-card'));
+      label = TXT[panel.dataset.lang].cats[+cat.dataset.cat];
       lb.classList.add('active');
       document.body.style.overflow = 'hidden';
+      show(list.indexOf(card));
     }
     function close() {
       lb.classList.remove('active');
       content.innerHTML = '';
       document.body.style.overflow = '';
     }
+
     panel.querySelectorAll('a.card').forEach(function (card) {
-      card.addEventListener('click', function (e) {
-        e.preventDefault();
-        open('<img src="' + card.dataset.src + '" alt="' + card.dataset.name + '">', card.dataset.name);
-      });
+      card.addEventListener('click', function (e) { e.preventDefault(); openFrom(card); });
     });
     panel.querySelectorAll('.reel-card').forEach(function (card) {
       var video = card.querySelector('video');
-      if (!video) return;
-      card.addEventListener('mouseenter', function () { video.play().catch(function () {}); card.classList.add('playing'); });
-      card.addEventListener('mouseleave', function () { video.pause(); video.currentTime = 0; card.classList.remove('playing'); });
-      card.addEventListener('click', function (e) {
-        e.preventDefault();
-        open('<video src="' + card.dataset.video + '" controls autoplay loop playsinline></video>', card.dataset.name);
+      card.addEventListener('mouseenter', function () {
+        if (video && video.src) { video.play().catch(function () {}); card.classList.add('playing'); }
       });
+      card.addEventListener('mouseleave', function () {
+        if (video && video.src) { video.pause(); video.currentTime = 0; }
+        card.classList.remove('playing');
+      });
+      card.addEventListener('click', function (e) { e.preventDefault(); openFrom(card); });
     });
+
     closeBtn.addEventListener('click', close);
-    lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && lb.classList.contains('active')) close(); });
-  });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target === content) close(); });
+    document.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('active')) return;
+      if (e.key === 'Escape') close();
+      else if (e.key === 'ArrowRight') show(idx + 1);
+      else if (e.key === 'ArrowLeft') show(idx - 1);
+    });
+    var x0 = null;
+    lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+  }
 
   fromHash(false);
 })();
